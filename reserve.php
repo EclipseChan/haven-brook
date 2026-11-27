@@ -56,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
     <?php if ($success): ?>
         <p style="color: green;"><?= e($success) ?></p>
+        <p><a href="my_reservations.php">View My Reservations</a></p>
     <?php endif; ?>
 
     <form method="post">

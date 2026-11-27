@@ -11,7 +11,12 @@ $rooms = $pdo->query("SELECT * FROM rooms ORDER BY type, name")->fetchAll(PDO::F
     <body>
         <p>
         <?php if (!empty($_SESSION['user'])): ?>
-            Hello, <?= e($_SESSION['user']['name']) ?> | <a href="logout.php">Logout</a>
+            Hello, <?= e($_SESSION['user']['name']) ?> |
+             <a href="my_reservations.php">My Reservations</a> |
+             <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                <a href="admin/index.php">Admin Panel</a> |
+                 <?php endif; ?>
+             <a href="logout.php">Logout</a>
         <?php else: ?>
             <a href="login.php">Login</a> | <a href="register.php">Register</a>
         <?php endif; ?>
