@@ -6,10 +6,18 @@ if (empty($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {
     exit;
 }
 
+$stats = [
+    'Total Rooms' => $pdo->query("SELECT COUNT(*) FROM rooms")->fetchColumn(),
+    'Registered Users' => $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'user'")->fetchColumn(),
+    'Pending Requests' => $pdo->query("SELECT COUNT(*) FROM reservations WHERE status = 'pending'")->fetchColumn(),
+    'Approved Bookings' => $pdo->query("SELECT COUNT(*) FROM reservations WHERE status = 'approved'")->fetchColumn(),
+    'Bookings today' => $pdo->query("SELECT COUNT(*) FROM reservations WHERE date = CURDATE() AND status = 'approved'")->fetchColumn(),
+];
+
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reservation_id'], $_POST['action'])) {
-    $statuses = ['approve' => 'approved', 'decline' => 'decline'];
+    $statuses = ['approve' => 'approved', 'decline' => 'declined'];
 
     if (isset($statuses[$_POST['action']])) {
         $update = $pdo->prepare("UPDATE reservations SET status = ? WHERE id = ? AND status = 'pending'");
@@ -30,10 +38,25 @@ $reservations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <body>
     <p>
         Admin: <?= e($_SESSION['user']['name']) ?> |
+        <a href="rooms.php">Manage Rooms</a> |
         <a href="../index.php">View Site</a> |
         <a href="../logout.php">Logout</a>
     </p>
     <h1>Manage Reservations</h1>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <?php foreach ($stats as $label => $value): ?>
+                <th><?= e($label) ?></th>
+            <?php endforeach; ?>
+        </tr>
+        <tr>
+            <?php foreach($stats as $value): ?>
+                <td style="text-align:center"><strong><?= (int)$value ?></strong></td>
+            <?php endforeach; ?>
+        </tr>
+    </table>
+    <br>
 
     <?php if ($message): ?>
         <p style="color: green;"><?= e($message) ?></p>
