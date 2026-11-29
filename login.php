@@ -1,13 +1,18 @@
 <?php
 require 'config.php';
+
 $error = '';
+$email = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+
     $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-    $stmt->execute([trim($_POST['email'])]);
+    $stmt->execute(([$email]));
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($user && password_verify($_POST['password'], $user['password'])) {
+    if ($user && password_verify($password, $user['password'])) {
         session_regenerate_id(true);
         $_SESSION['user'] = [
             'id' => $user['id'],
@@ -24,18 +29,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = 'Invalid email or password.';
 }
 ?>
-<!DOCTYPE html>
-<html>
-<head><meta charset='UTF-8'><title>Login - Haven Brook</title></head>
-<body>
-    <h1>Login to your account</h1>
-    <?php if (isset($_GET['registered'])): ?><p style="color: green">Account created. Please log in.</p><?php endif; ?>
-    <?php if ($error): ?><p style="color: red"><?= e($error) ?></p><?php endif; ?>
+<?php $pageTitle = 'Login'; include 'header.php'; ?>
+    <?php if (isset($_GET['registered'])): ?><p class="alert alert-success">Account created. Please log in.</p><?php endif; ?>
+    <?php if ($error): ?><p class="alert alert-error"><?= e($error) ?></p><?php endif; ?>
     <form method="post">
-        <p>Email<br><input name="email" type="email" required></p>
+        <p>Email<br><input name="email" type="email" value="<?= e($email) ?>" required></p>
         <p>Password<br><input name="password" type="password" required></p>
         <button>Login</button>
     </form>
-    <p>No account yet? <a href="register.php">Get out, now.</a></p>
-</body>
-</html>
+    <p>No account yet? <a href="register.php">Register!</a></p>
+<?php include 'footer.php'; ?>

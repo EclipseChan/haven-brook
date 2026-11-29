@@ -8,13 +8,20 @@ if (empty($_SESSION['user'])) {
 
 $user_id = $_SESSION['user']['id'];
 $message = '';
+$error = '';
+
+if (isset($_GET['booked'])) {
+    $message = 'Reservation request submitted successfully. It is now pending approval.';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_id'])) {
     $cancel = $pdo->prepare("UPDATE reservations SET status = 'cancelled' WHERE id = ? AND user_id = ? AND status IN ('pending', 'approved')");
-    $cancel->execute([$_POST['cancel_id'], $user_id]);
+    $cancel->execute([(int)$_POST['cancel_id'], $user_id]);
 
     if ($cancel->rowCount() > 0) {
         $message = 'Reservation cancelled.';
+    } else {
+        $error = 'Could not cancel reservation';
     }
 }
 
@@ -22,25 +29,25 @@ $stmt = $pdo->prepare("SELECT res.*, r.name AS room_name FROM reservations res J
 $stmt->execute([$user_id]);
 $reservations = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
-<!DOCTYPE html>
-<html>
-<head><meta charset='UTF-8'><title>My Reservations - Haven Brook</title></head>
-<body>
-    <p><a href="index.php">Back to Room List</a></p>
+<?php $pageTitle = 'My Reservations'; include 'header.php'; ?>
     <h1>My Reservations</h1>
 
     <?php if ($message): ?>
-        <p style="color: green;"><?= e($message) ?></p>
+        <p class="alert alert-success"><?= e($message) ?></p>
+    <?php endif; ?>
+    <?php if ($error): ?>
+        <p class="alert alert-error"><?= e($error) ?></p>
     <?php endif; ?>
 
     <?php if (empty($reservations)): ?>
         <p>You have no reservations as of now.</p>
     <?php else: ?>
-        <table border="1">
+        <div class="table-wrap">
+        <table>
             <tr>
                 <th>Room</th>
                 <th>Date</th>
-                <th>time</th>
+                <th>Time</th>
                 <th>Purpose</th>
                 <th>Status</th>
                 <th>Action</th>
@@ -63,6 +70,6 @@ $reservations = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </tr>
             <?php endforeach; ?>
         </table>
+        </div>
     <?php endif; ?>
-</body>
-</html>
+<?php include 'footer.php'; ?>

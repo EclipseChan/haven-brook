@@ -16,11 +16,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
     $count->execute([$id]);
 
     if ($count->fetchColumn() > 0) {
-        $error = 'This room cannot be deleted because it has a reservation on it.';
+        $error = 'This room cannot be deleted because it has a reservation on it (Including declined or cancelled ones).';
     } else {
         $delete = $pdo->prepare("DELETE FROM rooms WHERE id = ?");
         $delete->execute([$id]);
-        $message = 'Room deleted.';
+
+        if ($delete->rowCount() > 0) {
+            $message = 'Room deleted.';
+        } else {
+            $error = 'Room not found.';
+        }
     }
 }
 
@@ -32,26 +37,18 @@ if (isset($_GET['msg'], $messages[$_GET['msg']])) {
 $rooms = $pdo->query("SELECT r.*, (SELECT COUNT(*) FROM reservations WHERE room_id = r.id) AS total_reservations 
 FROM rooms r ORDER BY r.type, r.name")->fetchAll(PDO::FETCH_ASSOC);
 ?>
-<!DOCTYPE html>
-<html>
-<head><meta charset='UTF-8'><title>Manage Rooms - Haven Brook</title></head>
-<body>
-    <p>
-        Admin: <?= e($_SESSION['user']['name']) ?> |
-        <a href="index.php">Reservations</a> |
-        <a href="../index.php">View Site</a> |
-        <a href="../logout.php">Logout</a>
-    </p>
+<?php $base = '../'; $pageTitle = 'Manage Rooms'; include '../header.php'; ?>
     <h1>Manage Rooms</h1>
     <p><a href="room_form.php">+ Add a new room</a></p>
 
-        <?php if ($message): ?><p style="color: green;"><?= e($message)?></p><?php endif; ?>
-        <?php if ($error): ?><p style="color: red;"><?= e($error)?></p><?php endif; ?>
+        <?php if ($message): ?><p class="alert alert-success"><?= e($message)?></p><?php endif; ?>
+        <?php if ($error): ?><p class="alert alert-error"><?= e($error)?></p><?php endif; ?>
 
         <?php if(empty($rooms)): ?>
             <p>No rooms as of now.</p>
         <?php else: ?>
-            <table border="1" cellpadding="8">
+            <div class="table-wrap">
+            <table>
                 <tr>
                     <th>Name</th>
                     <th>Type</th>
@@ -77,6 +74,6 @@ FROM rooms r ORDER BY r.type, r.name")->fetchAll(PDO::FETCH_ASSOC);
                     </tr>
                 <?php endforeach; ?>
             </table>
+            </div>
         <?php endif; ?>
-</body>
-</html>
+<?php include '../footer.php'; ?>

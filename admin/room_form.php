@@ -43,6 +43,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Capacity must be whole number between 1 and 500.';
     } else {
         if ($id > 0) {
+            $exists = $pdo->prepare("SELECT id FROM rooms WHERE id = ?");
+            $exists->execute([$id]);
+            if (!$exists->fetch()) {
+                header('Location: rooms.php');
+                exit;
+            }
+
             $save = $pdo->prepare("UPDATE rooms SET name = ?, type = ?, capacity = ?, description = ? WHERE id = ?");
             $save->execute([$name, $type, (int)$capacity, $description, $id]);
             header('Location: rooms.php?msg=updated');
@@ -55,14 +62,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html>
-<head><meta charset='UTF-8'><title>Room Form - Haven Brook</title></head>
-<body>
+<?php $base = '../'; $pageTitle = $id > 0 ? 'Edit Room' : 'Add Room'; include '../header.php'; ?>
     <p><a href="rooms.php">&larr; Back to rooms</a></p>
     <h1><?= $id > 0 ? 'Edit Room' : 'Add a new room' ?></h1>
 
-    <?php if ($error): ?><p style="color: red;"><?= e($error) ?></p><?php endif; ?>
+    <?php if ($error): ?><p class="alert alert-error"><?= e($error) ?></p><?php endif; ?>
 
     <form method="post">
         <input type="hidden" name="id" value="<?= $id ?>">
@@ -74,8 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </select>
         </p>
         <p>Capacity<br><input type="number" name="capacity" min="1" max="500" value="<?= e($capacity) ?>" required></p>
-        <p>Description<br><textarea name ="description" rows="3" cols="40"><?= e($description) ?></textarea></p>
+        <p>Description<br><textarea name = "description" rows="3" cols="40"><?= e($description) ?></textarea></p>
         <button><?= $id > 0 ? 'Save Changes' : 'Add Room' ?></button>
     </form>
-</body>
-</html>
+<?php include '../footer.php'; ?>
