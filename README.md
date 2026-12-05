@@ -64,10 +64,10 @@ UPDATE users SET role = 'admin' WHERE email = 'admin@havenbrook.test';
 ## How to Test
 
 1. Register an account at `register.php`, then log in at `login.php`.
-2. Click **Reserve this room** on any room and book a slot for tomorrow, 10:00 to 11:00. You are taken to My Reservations with a success message and status `Pending`.
+2. Open **Browse** and click **Reserve** on any room and book a slot for tomorrow, 10:00 to 11:00. The confirmation screen shows the request as pending approval. Open **My Bookings** to see it under **Upcoming**.
 3. Book an overlapping time on the same room and date (10:30 to 11:30). It should be rejected.
 4. Book 11:00 to 12:00 on the same room and date. It should be accepted.
-5. Cancel a booking from My Reservations. Its status changes to `Cancelled`.
+5. Cancel a booking from My Reservations. It moves to the **Cancelled** tab.
 6. Log in as admin. Approve and decline pending requests, then add, edit and delete a room.
 
 ## Demo Accounts
@@ -87,7 +87,8 @@ Create these accounts through `register.php` (and promote the admin as shown abo
 | `config.local.example.php` | Template for the host's database credentials (copy to `config.local.php`) |
 | `header.php` / `footer.php` | Shared page layout and navigation |
 | `style.css` | Site styles |
-| `index.php` | Homepage with the room list |
+| `index.php` / `browse.php` | Home dashboard and searchable room list |
+| `booking_confirmation.php` | Confirmation and status for a submitted booking |
 | `register.php` | User registration |
 | `login.php` | User login |
 | `logout.php` | Ends the session |

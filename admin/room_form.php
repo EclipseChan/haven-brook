@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<?php $base = '../'; $pageTitle = $id > 0 ? 'Edit Room' : 'Add Room'; include '../header.php'; ?>
+<?php $base = '../'; $section = 'admin'; $pageTitle = $id > 0 ? 'Edit Room' : 'Add Room'; include '../header.php'; ?>
     <p><a href="rooms.php">&larr; Back to rooms</a></p>
     <h1><?= $id > 0 ? 'Edit Room' : 'Add a new room' ?></h1>
 
