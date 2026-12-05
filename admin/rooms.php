@@ -37,7 +37,7 @@ if (isset($_GET['msg'], $messages[$_GET['msg']])) {
 $rooms = $pdo->query("SELECT r.*, (SELECT COUNT(*) FROM reservations WHERE room_id = r.id) AS total_reservations 
 FROM rooms r ORDER BY r.type, r.name")->fetchAll(PDO::FETCH_ASSOC);
 ?>
-<?php $base = '../'; $pageTitle = 'Manage Rooms'; include '../header.php'; ?>
+<?php $base = '../'; $section = 'admin'; $pageTitle = 'Manage Rooms'; include '../header.php'; ?>
     <h1>Manage Rooms</h1>
     <p><a href="room_form.php">+ Add a new room</a></p>
 

@@ -24,36 +24,57 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reservation_id'], $_P
     }
 }
 
-$stats = [
-    'Total Rooms' => $pdo->query("SELECT COUNT(*) FROM rooms")->fetchColumn(),
-    'Registered Users' => $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'user'")->fetchColumn(),
-    'Pending Requests' => $pdo->query("SELECT COUNT(*) FROM reservations WHERE status = 'pending'")->fetchColumn(),
-    'Approved Bookings' => $pdo->query("SELECT COUNT(*) FROM reservations WHERE status = 'approved'")->fetchColumn(),
-    'Bookings today' => $pdo->query("SELECT COUNT(*) FROM reservations WHERE date = CURDATE() AND status = 'approved'")->fetchColumn(),
-];
-
 $stmt = $pdo->query("SELECT res.*, r.name AS room_name, u.name AS user_name FROM reservations res JOIN rooms r ON res.room_id = r.id JOIN users u ON res.user_id = u.id ORDER BY field(res.status, 'pending', 'approved', 'declined', 'cancelled'), res.date, res.start_time");
 $reservations = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$stats = ['Pending Requests' => 0, 'Approved Bookings' => 0, 'Total Reservations' => count($reservations)];
+$roomCount = (int) $pdo->query('SELECT COUNT(*) FROM rooms')->fetchColumn();
+$userCount = (int) $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'user'")->fetchColumn();
+$bookingsToday = 0;
+$today = date('Y-m-d');
+$months = array_fill(1, 12, 0);
+$year = date('Y');
+foreach ($reservations as $res) {
+    if ($res['status'] === 'pending') {
+        $stats['Pending Requests']++;
+    }
+    if ($res['status'] === 'approved') {
+        $stats['Approved Bookings']++;
+        $bookingsToday += (int) ($res['date'] === $today);
+        if (substr($res['date'], 0, 4) === $year) {
+            $months[(int) substr($res['date'], 5, 2)]++;
+        }
+    }
+}
+$maxBookings = max(1, max($months));
+$base = '../';
+$pageTitle = 'Admin Reservation Dashboard';
+$section = 'admin';
+include '../header.php';
 ?>
-<?php $base = '../'; $pageTitle = 'Manage Reservations'; include '../header.php'; ?>
-    <h1>Manage Reservations</h1>
-
-    <div class="table-wrap">
-    <table>
-        <tr>
-            <?php foreach ($stats as $label => $value): ?>
-                <th><?= e($label) ?></th>
-            <?php endforeach; ?>
-        </tr>
-        <tr>
-            <?php foreach($stats as $value): ?>
-                <td style="text-align:center"><strong><?= (int)$value ?></strong></td>
-            <?php endforeach; ?>
-        </tr>
-    </table>
-    </div>
-    <br>
-
+<div class="section-heading admin-heading">
+    <h1>Admin Reservation Dashboard</h1>
+    <a href="rooms.php">Manage Rooms</a>
+</div>
+<dl class="stats">
+    <?php foreach ($stats as $label => $value): ?>
+        <div class="stat"><dt><?= e($label) ?></dt><dd><?= $value ?></dd></div>
+    <?php endforeach; ?>
+</dl>
+<p class="muted admin-summary"><?= $roomCount ?> rooms · <?= $userCount ?> registered users · <?= $bookingsToday ?> approved today</p>
+<section class="card">
+    <h2>Approved Bookings in <?= e($year) ?></h2>
+    <ul class="chart" aria-label="Approved bookings by month">
+        <?php foreach ($months as $month => $count): ?>
+            <?php $label = date('M', mktime(0, 0, 0, $month, 1)); ?>
+            <li>
+                <span class="chart-bar" aria-hidden="true" title="<?= e($label . ': ' . $count) ?>"
+                    style="--bar: <?= round(100 * $count / $maxBookings) ?>%"></span>
+                <span><?= e($label) ?><span class="sr-only">: <?= $count ?> approved</span></span>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>
     <?php if ($message): ?>
         <p class="alert alert-success"><?= e($message) ?></p>
     <?php endif; ?>
@@ -64,11 +85,11 @@ $reservations = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <?php if (empty($reservations)): ?>
         <p>No reservations found.</p>
     <?php else: ?>
-        <div class="table-wrap">
+        <div class="card table-wrap">
         <table>
             <tr>
-                <th>User</th>
-                <th>Room</th>
+                <th>Booking Name</th>
+                <th>Venue</th>
                 <th>Date</th>
                 <th>Time</th>
                 <th>Purpose</th>
@@ -82,7 +103,7 @@ $reservations = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <td><?= e($res['date']) ?></td>
                     <td><?= e(substr($res['start_time'], 0, 5)) ?> - <?= e(substr($res['end_time'], 0, 5)) ?></td>
                     <td><?= e($res['purpose']) ?></td>
-                    <td><?= e(ucfirst($res['status'])) ?></td>
+                    <td><span class="status <?= e($res['status']) ?>"><?= e(ucfirst($res['status'])) ?></span></td>
                     <td>
                         <?php if ($res['status'] === 'pending'): ?>
                             <form method="post" style="display:inline">

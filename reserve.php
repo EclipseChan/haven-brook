@@ -12,7 +12,7 @@ $stmt->execute([$room_id]);
 $room = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$room) {
-    header('Location: index.php');
+    header('Location: browse.php');
     exit;
 }
 
@@ -56,25 +56,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $insert = $pdo->prepare("INSERT INTO reservations (user_id, room_id, date, start_time, end_time, purpose, status) VALUES (?, ?, ?, ?, ?, ?, 'pending')");
             $insert->execute([$_SESSION['user']['id'], $room_id, $date, $start, $end, $purpose]);
-            header('Location: my_reservations.php?booked=1');
+            header('Location: booking_confirmation.php?id=' . (int) $pdo->lastInsertId());
             exit;
         }
     }
 }
+$pageTitle = 'Book ' . $room['name'];
+$section = 'browse';
+include 'header.php';
+$type = room_icon($room['type']);
 ?>
-<?php $pageTitle = 'Reserve a Room'; include 'header.php'; ?>
-    <p><a href="index.php">Back to Room List</a></p>
-    <h1>Reserve Room: <?= e($room['name']) ?></h1>
-    <?php if ($error): ?>
-        <p class="alert alert-error"><?= e($error) ?></p>
-    <?php endif; ?>
-
-    <form method="post">
-        <input type="hidden" name="room_id" value="<?= e($room_id) ?>">
-        <p>Date<br><input type="date" name="date" value="<?= e($date) ?>" min="<?= date('Y-m-d') ?>" required></p>
-        <p>Start Time<br><input type="time" name="start_time" value="<?= e($start) ?>" required></p>
-        <p>End Time<br><input type="time" name="end_time" value="<?= e($end) ?>" required></p>
-        <p>Purpose (Optional)<br><input type="text" name="purpose" value="<?= e($purpose) ?>" maxLength="255"></p>
-        <button>Submit Reservation Request</button>
+<a class="back-link" href="browse.php?type=<?= $type ?>">← Back</a>
+<h1><?= e($pageTitle) ?></h1>
+<?php if ($error): ?>
+    <p class="alert alert-error" role="alert"><?= e($error) ?></p>
+<?php endif; ?>
+<div class="card">
+    <div class="room-preview">
+        <div class="room-art <?= $type ?>"><?= icon($type === 'meeting' ? 'meeting-large' : 'study') ?></div>
+        <div>
+            <p>Seats: <?= (int) $room['capacity'] ?></p>
+            <?php foreach (array_filter(array_map('trim', explode(',', (string) $room['description']))) as $feature): ?>
+                <p><?= e($feature) ?></p>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <form method="post" class="form-stack">
+        <input type="hidden" name="room_id" value="<?= $room_id ?>">
+        <label>Select date<input type="date" name="date" value="<?= e($date) ?>" min="<?= date('Y-m-d') ?>" required></label>
+        <div class="time-fields">
+            <label>Start time<input type="time" name="start_time" value="<?= e($start) ?>" required></label>
+            <label>End time<input type="time" name="end_time" value="<?= e($end) ?>" required></label>
+        </div>
+        <label>Add notes (optional)<input name="purpose" value="<?= e($purpose) ?>" maxlength="255" placeholder="e.g. Meeting with team..."></label>
+        <button>Confirm Reservation</button>
     </form>
+</div>
 <?php include 'footer.php'; ?>
