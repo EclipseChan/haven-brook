@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <?php $pageTitle = 'Login'; include 'header.php'; ?>
+    <h1>Login</h1>
     <?php if (isset($_GET['registered'])): ?><p class="alert alert-success">Account created. Please log in.</p><?php endif; ?>
     <?php if ($error): ?><p class="alert alert-error"><?= e($error) ?></p><?php endif; ?>
     <form method="post">
