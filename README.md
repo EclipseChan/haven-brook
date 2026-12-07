@@ -101,8 +101,8 @@ These are demo-only accounts that exist on the live site. They are not real or p
 
 | Role  | Email | Password |
 |-------|-------|----------|
-| User  | user@havenbrook.test | Demo1234! |
-| Admin | admin@havenbrook.test | Demo1234! |
+| User  | user@haven-brook.test | Demo1234! |
+| Admin | admin@haven-brook.test | Demo1234! |
 
 ## Requirements
 
@@ -129,7 +129,7 @@ If your local MySQL uses a different user or password, create a `config.local.ph
 2. In phpMyAdmin, run:
 
 ```sql
-UPDATE users SET role = 'admin' WHERE email = 'admin@havenbrook.test';
+UPDATE users SET role = 'admin' WHERE email = 'admin@haven-brook.test';
 ```
 
 3. Log out and log in again. Admins are taken to the admin dashboard.
@@ -180,4 +180,4 @@ PHP, MySQL (PDO with prepared statements), HTML, CSS (custom stylesheet with SVG
 - An admin page for managing users
 - Email notifications when a request is approved or declined
 - CSRF tokens on forms
-- Addition of file upload for profile pictures, though may seem unnecessary
+- Profile pictures, with a secure image upload (file type and size checks)
