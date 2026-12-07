@@ -180,3 +180,4 @@ PHP, MySQL (PDO with prepared statements), HTML, CSS (custom stylesheet with SVG
 - An admin page for managing users
 - Email notifications when a request is approved or declined
 - CSRF tokens on forms
+- Addition of file upload for profile pictures, though may seem unnecessary
