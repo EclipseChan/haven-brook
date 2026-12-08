@@ -10,8 +10,17 @@ function icon(string $name): string
         'meeting-large' => 'f2039',
     ];
     $base = $GLOBALS['base'] ?? '';
+<<<<<<< HEAD
     return '<span aria-hidden="true" class="icon" style="--icon: url('
         . $base . 'assets/' . $assets[$name] . '.svg)"></span>';
+=======
+    $dir = dirname(str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+    for ($up = substr_count($base, '../'); $up > 0; $up--) {
+        $dir = dirname($dir);
+    }
+    $root = implode('/', array_map('rawurlencode', explode('/', rtrim($dir, '/'))));
+    return '<span aria-hidden="true" class="icon" style="--icon: url(\'' . $root . '/assets/' . $assets[$name] . '.svg\')"></span>';
+>>>>>>> origin/new-version
 }
 
 function room_icon(string $type): string

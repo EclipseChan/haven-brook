@@ -1,7 +1,11 @@
 <?php
 require_once __DIR__ . '/ui.php';
 $base = $base ?? '';
+<<<<<<< HEAD
 $pageTitle = $pageTitle ?? 'RoomReserve';
+=======
+$pageTitle = $pageTitle ?? 'Haven Brook';
+>>>>>>> origin/new-version
 $section = $section ?? '';
 $auth = in_array($section, ['login', 'register'], true);
 $user = $_SESSION['user'] ?? null;
@@ -19,15 +23,25 @@ if ($user) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+<<<<<<< HEAD
     <title><?= e($pageTitle) ?> · RoomReserve</title>
     <link rel="stylesheet" href="<?= $base ?>style.css">
+=======
+    <title><?= e($pageTitle) ?> · Haven Brook</title>
+    <link rel="stylesheet" href="<?= $base ?>style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">
+>>>>>>> origin/new-version
 </head>
 <body class="<?= $auth ? 'auth-page' : 'app-page' ?>">
 <div class="<?= $auth ? 'auth-shell' : 'app-shell' ?>">
 <?php if ($auth): ?>
     <aside class="auth-brand">
+<<<<<<< HEAD
         <a class="auth-emblem" href="index.php" aria-label="RoomReserve home"><?= icon('auth') ?></a>
         <p class="auth-title">RoomReserve</p>
+=======
+        <a class="auth-emblem" href="index.php" aria-label="Haven Brook Home"><?= icon('auth') ?></a>
+        <p class="auth-title">Haven Brook</p>
+>>>>>>> origin/new-version
         <p>Book. Study. Meet.</p>
     </aside>
     <main class="auth-main">
@@ -37,7 +51,11 @@ if ($user) {
         </nav>
 <?php else: ?>
     <aside class="sidebar">
+<<<<<<< HEAD
         <a class="logo" href="<?= $base ?>index.php"><span class="logo-emblem"><?= icon('brand') ?></span><span class="logo-wordmark">RoomReserve</span></a>
+=======
+        <a class="logo" href="<?= $base ?>index.php"><span class="logo-emblem"><?= icon('brand') ?></span><span class="logo-wordmark">Haven Brook</span></a>
+>>>>>>> origin/new-version
         <nav class="site-nav" aria-label="Main navigation">
             <?php foreach ($navigation as $key => [$label, $path]): ?>
                 <a href="<?= $base . $path ?>" <?= $section === $key ? 'aria-current="page"' : '' ?>>
