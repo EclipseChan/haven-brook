@@ -48,18 +48,23 @@ Project category: H, Hotel / Room Reservation.
 
 | Page | Screenshot |
 |------|------------|
-| Home | ![Home](screenshots/home.png) |
-| Log in | ![Login](screenshots/login.png) |
-| Sign up | ![Sign up](screenshots/register.png) |
-| Browse rooms and search | ![Browse](screenshots/browse.png) |
-| Reserve a room | ![Reserve](screenshots/reserve.png) |
-| Booking confirmation | ![Confirmation](screenshots/confirmation.png) |
-| My Bookings | ![My Bookings](screenshots/my_bookings.png) |
-| Account | ![Account](screenshots/account.png) |
-| Admin dashboard and reservations | ![Admin dashboard](screenshots/admin_dashboard.png) |
-| Admin: manage rooms | ![Manage rooms](screenshots/admin_rooms.png) |
-| Admin: add / edit room | ![Room form](screenshots/admin_room_form.png) |
-| Mobile view | ![Mobile](screenshots/mobile.png) |
+| Home Page (Unlogged) | ![Home Page (Unlogged)](screenshots/1.%20Home%20Page%20%28Unlogged%29.png) |
+| Browse Rooms (Unlogged) | ![Browse Rooms (Unlogged)](screenshots/2.%20Browse%20Rooms%20%28Unlogged%29.png) |
+| Login Page | ![Login Page](screenshots/3.%20Login%20Page.png) |
+| Register Page | ![Register Page](screenshots/4.%20Register%20Page.png) |
+| Home Page (User) | ![Home Page (User)](screenshots/5.%20Home%20Page%20%28User%29.png) |
+| Browse Rooms (User) | ![Browse Rooms (User)](screenshots/6.%20Browse%20Rooms%20%28User%29.png) |
+| My Bookings (User) | ![My Bookings (User)](screenshots/7.%20My%20Bookings%20%28User%29.png) |
+| Accounts details (User) | ![Accounts details (User)](screenshots/8.%20Accounts%20details%20%28User%29.png) |
+| Home Page (Admin) | ![Home Page (Admin)](screenshots/9.%20Home%20Page%20%28Admin%29.png) |
+| Browse Rooms (Admin) | ![Browse Rooms (Admin)](screenshots/10.%20Browse%20Rooms%20%28Admin%29.png) |
+| Admin Dashboard | ![Admin Dashboard](screenshots/11.%20Admin%20Dashboard.png) |
+| Account details (Admin) | ![Account details (Admin)](screenshots/12.%20Account%20details%20%28Admin%29.png) |
+| Booking Room (User) | ![Booking Room (User)](screenshots/13.%20Booking%20Room%20%28User%29.png) |
+| Reservation Confirmed (User) | ![Reservation Confirmed (User)](screenshots/14.%20Reservation%20Confirmed%20%28User%29.png) |
+| Room Management (Admin) | ![Room Management (Admin)](screenshots/15.%20Room%20Management%20%28Admin%29.png) |
+| Add Rooms (Admin) | ![Add Rooms (Admin)](screenshots/16.%20Add%20Rooms%20%28Admin%29.png) |
+| Mobile Showcase | ![Mobile Showcase](screenshots/17.%20Mobile%20Showcase.png) |
 
 ## Database
 
