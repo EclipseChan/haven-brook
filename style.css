@@ -12,20 +12,6 @@
     --heading: "Playfair Display", Georgia, serif;
     --shadow: 0 12px 45px rgb(0 0 0 / .24);
 }
-<<<<<<< HEAD
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    padding: clamp(12px, 3vw, 40px);
-    background: #202020;
-    color: var(--ink);
-    font: 15px/1.5 Manrope, system-ui, sans-serif;
-}
-h1, h2, h3, .logo, .auth-title { font-family: var(--heading); line-height: 1.2; }
-h1 { margin: 0 0 8px; font-size: clamp(25px, 3vw, 34px); }
-h2 { margin: 0 0 6px; font-size: 22px; }
-h3 { margin: 0 0 4px; font-size: 18px; }
-=======
 
 * { box-sizing: border-box; }
 body {
@@ -40,7 +26,6 @@ h1, h2, h3, .logo, .auth-title { font-family: var(--heading); line-height: 1.2; 
 h1 { margin: 0 0 10px; font-size: clamp(28px, 3vw, 40px); }
 h2 { margin: 0 0 8px; font-size: 24px; }
 h3 { margin: 0 0 4px; font-size: 19px; }
->>>>>>> origin/new-version
 p { margin: 0; }
 a { color: var(--red); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -48,25 +33,6 @@ a:hover { text-decoration: underline; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .app-shell, .auth-shell {
     display: grid;
-<<<<<<< HEAD
-    width: min(100%, 1120px);
-    min-height: min(740px, calc(100dvh - 80px));
-    margin: auto;
-    overflow: hidden;
-    border: 1px solid #cdc5b6;
-    border-radius: 22px;
-    background: var(--paper);
-    box-shadow: var(--shadow);
-}
-.app-shell { grid-template-columns: minmax(210px, 21%) minmax(0, 1fr); }
-.sidebar {
-    display: flex;
-    flex-direction: column;
-    padding: 20px 13px;
-    border-right: 1px solid var(--border);
-    background: var(--surface);
-}
-=======
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
@@ -89,7 +55,6 @@ a:hover { text-decoration: underline; }
     background: var(--surface);
 }
 
->>>>>>> origin/new-version
 .icon {
     display: inline-block;
     width: 1.1em;
@@ -99,12 +64,8 @@ a:hover { text-decoration: underline; }
     background: currentColor;
     mask: var(--icon) center / contain no-repeat;
 }
-<<<<<<< HEAD
-.logo { display: flex; align-items: center; gap: 9px; margin: 0 4px 24px; font-size: clamp(18px, 2vw, 21px); }
-=======
 
 .logo { display: flex; align-items: center; gap: 11px; margin: 0 4px 32px; font-size: clamp(21px, 2vw, 25px); }
->>>>>>> origin/new-version
 .logo-emblem, .category-arrow, .auth-emblem, .confirmation-icon {
     display: grid;
     flex: none;
@@ -113,28 +74,6 @@ a:hover { text-decoration: underline; }
     background: var(--red);
     color: var(--surface);
 }
-<<<<<<< HEAD
-.logo-emblem { width: 33px; height: 33px; font-size: 17px; }
-.logo-wordmark { min-width: 0; overflow-wrap: anywhere; }
-.site-nav { display: grid; gap: 5px; }
-.site-nav a, .sidebar-end a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 42px;
-    padding: 8px 12px;
-    border-radius: 999px;
-    color: var(--muted);
-}
-.site-nav [aria-current], .site-nav a:hover { background: var(--red); color: white; text-decoration: none; }
-.sidebar-end { margin-top: auto; padding-top: 20px; }
-.container { min-width: 0; padding: clamp(18px, 3vw, 36px); }
-.subtitle, .muted { color: var(--muted); }
-.subtitle { margin-bottom: 24px; }
-.card {
-    padding: 18px;
-    margin: 0 0 12px;
-=======
 
 .logo-emblem { width: 33px; height: 33px; font-size: 17px; }
 .logo-wordmark { min-width: 0; overflow-wrap: anywhere; }
@@ -157,25 +96,16 @@ a:hover { text-decoration: underline; }
 .card {
     padding: 22px;
     margin: 0 0 14px;
->>>>>>> origin/new-version
     border: 1px solid var(--border);
     border-radius: 24px;
     background: var(--surface);
 }
-<<<<<<< HEAD
-.category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 25px; }
-.category { position: relative; display: block; color: var(--ink); padding: 22px 46px 22px 22px; }
-.category > .icon { color: var(--red); font-size: 36px; margin-bottom: 14px; }
-.category p { color: var(--muted); }
-.category-arrow { position: absolute; right: 16px; bottom: 16px; width: 33px; height: 33px; }
-=======
 
 .category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 32px; }
 .category { position: relative; display: block; color: var(--ink); padding: 28px 60px 28px 28px; }
 .category > .icon { color: var(--red); font-size: 42px; margin-bottom: 16px; }
 .category p { color: var(--muted); }
 .category-arrow { position: absolute; right: 20px; bottom: 20px; width: 38px; height: 38px; }
->>>>>>> origin/new-version
 .section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
 .section-heading h2 { margin: 0; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 17px; }
@@ -186,47 +116,24 @@ a:hover { text-decoration: underline; }
     background: var(--sand);
     color: var(--ink);
 }
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/new-version
 .pills a { flex: 1; text-align: center; border: 1px solid var(--border); }
 .pills [aria-current] { background: var(--red); color: white; }
 .search, .time-fields { display: flex; gap: 10px; margin-bottom: 14px; }
 .search input, .time-fields label { flex: 1; min-width: 0; }
 .room-row, .booking-row, .room-preview { display: flex; align-items: center; gap: 15px; }
-<<<<<<< HEAD
-.room-row, .booking-row { padding: 12px; }
-=======
 .room-row, .booking-row { padding: 16px; }
->>>>>>> origin/new-version
 .room-art {
     display: grid;
     place-items: center;
     flex: none;
-<<<<<<< HEAD
-    width: 82px;
-    height: 70px;
-    border-radius: 17px;
-=======
     width: 104px;
     height: 84px;
     border-radius: 18px;
->>>>>>> origin/new-version
     color: var(--surface);
     background: linear-gradient(135deg, #d62828, #f57556);
     font-size: 28px;
 }
-<<<<<<< HEAD
-.room-art.study { background: linear-gradient(135deg, #b98127, #d5a85b); }
-.room-preview { align-items: flex-start; margin-bottom: 22px; }
-.room-preview .room-art { width: min(34%, 220px); height: 145px; font-size: 46px; }
-.room-preview p + p { margin-top: 5px; }
-.features { display: flex; flex-wrap: wrap; gap: 5px; }
-.features span, .status { font-size: 12px; padding: 3px 9px; }
-.features span { padding-inline: 0 8px; color: var(--muted); background: transparent; }
-.booking-actions button { background: transparent; color: var(--red); border-color: currentColor; padding: 3px 12px; font-size: 12px; }
-=======
 
 .room-art.study { background: linear-gradient(135deg, #b98127, #d5a85b); }
 .room-preview { align-items: flex-start; margin-bottom: 22px; }
@@ -236,18 +143,13 @@ a:hover { text-decoration: underline; }
 .features span, .status { font-size: 13px; padding: 4px 10px; }
 .features span { padding-inline: 0 8px; color: var(--muted); background: transparent; }
 .booking-actions button { background: transparent; color: var(--red); border-color: currentColor; padding: 4px 14px; font-size: 13px; }
->>>>>>> origin/new-version
 .booking-actions, .row-action { margin-left: auto; flex: none; }
 .booking-actions { display: grid; justify-items: end; gap: 7px; }
 .status.approved { background: #dff0e3; color: #266a42; }
 .status.cancelled, .status.declined { background: #f8dcdc; color: var(--dark-red); }
 button, .btn {
     display: inline-block;
-<<<<<<< HEAD
-    padding: 9px 16px;
-=======
     padding: 11px 20px;
->>>>>>> origin/new-version
     border: 1px solid transparent;
     border-radius: 999px;
     background: var(--red);
@@ -257,56 +159,36 @@ button, .btn {
     cursor: pointer;
     text-align: center;
 }
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/new-version
 button:hover, .btn:hover { background: var(--dark-red); text-decoration: none; }
 .secondary { background: var(--sand); color: var(--ink); }
 .secondary:hover { background: var(--border); }
 input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea {
     display: block;
     width: 100%;
-<<<<<<< HEAD
-    padding: 9px 13px;
-=======
     padding: 11px 15px;
->>>>>>> origin/new-version
     border: 1px solid var(--border);
     border-radius: 15px;
     background: var(--surface);
     color: var(--ink);
     font: inherit;
 }
-<<<<<<< HEAD
-label { display: grid; gap: 4px; font-weight: 700; }
-.form-stack { display: grid; gap: 12px; }
-=======
 
 label { display: grid; gap: 4px; font-weight: 700; }
 .form-stack { display: grid; gap: 16px; }
->>>>>>> origin/new-version
 .form-stack .time-fields { margin: 0; }
 .alert { margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; }
 .alert-error { color: var(--dark-red); background: #f8dcdc; }
 .alert-success { color: #266a42; background: #dff0e3; }
 .back-link { display: inline-block; color: var(--muted); margin-bottom: 10px; }
-<<<<<<< HEAD
-.confirmation { max-width: 510px; margin: 20px auto; text-align: center; padding: 22px; }
-=======
 .confirmation { max-width: 560px; margin: 28px auto; text-align: center; padding: 28px; }
->>>>>>> origin/new-version
 .confirmation-details .booking-row { background: var(--sand); }
 .confirmation-details .room-art { width: 95px; height: 76px; }
 .admin-summary { margin: -7px 0 16px; }
 .confirmation-links .btn { flex: 1; }
 .confirmation-links .secondary { background: transparent; border-color: var(--ink); }
 .confirmation-icon { width: 58px; height: 58px; margin: 0 auto 15px; font-size: 30px; }
-<<<<<<< HEAD
-.confirmation-details { max-width: 430px; margin: 20px auto; text-align: left; }
-=======
 .confirmation-details { max-width: 470px; margin: 20px auto; text-align: left; }
->>>>>>> origin/new-version
 .confirmation-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .auth-shell { grid-template-columns: 1.05fr .95fr; }
 .auth-brand {
@@ -318,18 +200,11 @@ label { display: grid; gap: 4px; font-weight: 700; }
     color: var(--paper);
     text-align: center;
 }
-<<<<<<< HEAD
-.auth-emblem { width: 74px; height: 74px; margin-bottom: 16px; color: var(--red); background: var(--paper); font-size: 39px; }
-.auth-title { margin-bottom: 4px; font-size: clamp(30px, 4vw, 46px); }
-.auth-main { place-self: center; width: min(76%, 390px); padding-block: 28px; }
-.auth-tabs { display: flex; margin-bottom: 15px; }
-=======
 
 .auth-emblem { width: 92px; height: 92px; margin-bottom: 20px; color: var(--red); background: var(--paper); font-size: 48px; }
 .auth-title { margin-bottom: 6px; font-size: clamp(34px, 4.5vw, 56px); }
 .auth-main { place-self: center; width: min(80%, 450px); padding-block: 32px; }
 .auth-tabs { display: flex; margin-bottom: 20px; }
->>>>>>> origin/new-version
 .auth-tabs a {
     flex: 1;
     padding: 10px;
@@ -337,10 +212,7 @@ label { display: grid; gap: 4px; font-weight: 700; }
     color: var(--muted);
     text-align: center;
 }
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/new-version
 .auth-tabs [aria-current] { color: var(--ink); border-color: var(--red); font-weight: 700; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
@@ -348,17 +220,10 @@ th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left
 th { font-family: var(--heading); }
 td form button { margin: 2px 0; }
 .admin-heading { margin-bottom: 15px; }
-<<<<<<< HEAD
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
-.stat { padding: 14px; border-radius: 15px; border: 1px solid var(--border); background: var(--sand); }
-.stat dt { font-family: var(--heading); }
-.stat dd { margin: 5px 0 0; font-size: 25px; font-weight: 700; }
-=======
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 22px 0; }
 .stat { padding: 18px; border-radius: 15px; border: 1px solid var(--border); background: var(--sand); }
 .stat dt { font-family: var(--heading); }
 .stat dd { margin: 6px 0 0; font-size: 30px; font-weight: 700; }
->>>>>>> origin/new-version
 .chart { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 5px; margin: 15px 0 0; padding: 0; list-style: none; }
 .chart li { display: grid; grid-template-rows: 100px auto; text-align: center; font-size: 11px; }
 .chart-bar { align-self: end; width: min(65%, 9px); height: var(--bar); margin-inline: auto; border-radius: 5px 5px 0 0; background: var(--ink); }
@@ -366,15 +231,6 @@ td form button { margin: 2px 0; }
 .profile dd:last-child { margin-bottom: 0; }
 @media (max-width: 690px) {
     .app-shell, .auth-shell { grid-template-columns: 1fr; min-height: 0; }
-<<<<<<< HEAD
-    .sidebar { border-right: 0; border-bottom: 1px solid var(--border); padding: 12px; }
-    .logo { margin: 0 0 10px; }
-    .site-nav { display: flex; flex-wrap: wrap; gap: 4px; }
-    .site-nav a, .sidebar-end a { min-height: 36px; padding: 6px 9px; gap: 5px; font-size: 13px; }
-    .sidebar-end { padding-top: 3px; }
-    .auth-main { width: min(88%, 390px); }
-}
-=======
     .sidebar { position: static; height: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px; }
     .logo { margin: 0 0 10px; font-size: 20px; }
     .logo-emblem { width: 34px; height: 34px; font-size: 17px; }
@@ -385,27 +241,19 @@ td form button { margin: 2px 0; }
     .auth-brand { padding: 28px 15px; }
 }
 
->>>>>>> origin/new-version
 @media (max-width: 450px) {
     .category-grid, .stats { grid-template-columns: 1fr; gap: 7px; }
     .room-row { flex-wrap: wrap; }
     .room-row > div:nth-child(2) { flex: 1; min-width: 110px; }
-<<<<<<< HEAD
-    .room-art { width: 61px; height: 55px; }
-    .room-preview .room-art { height: 95px; }
-=======
     .room-art { width: 68px; height: 60px; }
     .room-preview .room-art { height: 105px; }
->>>>>>> origin/new-version
     .booking-row { flex-wrap: wrap; gap: 10px; }
     .booking-actions { display: flex; align-items: center; flex-wrap: wrap; }
     .chart li { font-size: 9px; }
 }
-<<<<<<< HEAD
-=======
 
 .taken-slots { margin: 0 0 22px; }
-.taken-slots ul { list_style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; max-height: 230px; overflow-y: auto; }
+.taken-slots ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; max-height: 230px; overflow-y: auto; }
 .taken-slots li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px; background: var(--sand); }
 
 td:has(input[name="delete_id"]) {
@@ -437,4 +285,3 @@ select[name="type"] {
     background-repeat: no-repeat;
     background-position: right 20px center;
 }
->>>>>>> origin/new-version

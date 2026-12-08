@@ -61,14 +61,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-<<<<<<< HEAD
-=======
 
 $taken = $pdo->prepare("SELECT date, start_time, end_time, status FROM reservations WHERE room_id = ? AND status IN ('pending', 'approved') AND (date > ? OR (date = ? AND end_time > ?)) ORDER BY date, start_time LIMIT 20");
 $taken->execute([$room_id, date('Y-m-d'), date('Y-m-d'), date('H:i:s')]);
 $takenSlots = $taken->fetchAll(PDO::FETCH_ASSOC);
 
->>>>>>> origin/new-version
 $pageTitle = 'Book ' . $room['name'];
 $section = 'browse';
 include 'header.php';
@@ -89,8 +86,6 @@ $type = room_icon($room['type']);
             <?php endforeach; ?>
         </div>
     </div>
-<<<<<<< HEAD
-=======
     <div class="taken-slots">
         <h3>Taken Slots</h3>
         <?php if (!$takenSlots): ?>
@@ -107,7 +102,6 @@ $type = room_icon($room['type']);
         <?php endif; ?>
     </div>
 
->>>>>>> origin/new-version
     <form method="post" class="form-stack">
         <input type="hidden" name="room_id" value="<?= $room_id ?>">
         <label>Select date<input type="date" name="date" value="<?= e($date) ?>" min="<?= date('Y-m-d') ?>" required></label>

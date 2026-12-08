@@ -17,11 +17,7 @@ $pageTitle = 'Home';
 $section = 'home';
 include 'header.php';
 ?>
-<<<<<<< HEAD
-<h1><?= $user ? 'Welcome back, ' . e($user['name']) . '!' : 'Welcome to RoomReserve' ?></h1>
-=======
 <h1><?= $user ? 'Welcome back, ' . e($user['name']) . '!' : 'Welcome to Haven Brook' ?></h1>
->>>>>>> origin/new-version
 <p class="subtitle">What room would you like to reserve today?</p>
 
 <div class="category-grid">

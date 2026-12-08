@@ -4,11 +4,7 @@
 
 **Live site:** https://havenbrookwebdev.free.je
 
-<<<<<<< HEAD
-**Source code:** https://github.com/YOUR-USERNAME/haven-brook
-=======
 **Source code:** https://github.com/EclipseChan/haven-brook
->>>>>>> origin/new-version
 
 Project category: H, Hotel / Room Reservation.
 
@@ -184,7 +180,4 @@ PHP, MySQL (PDO with prepared statements), HTML, CSS (custom stylesheet with SVG
 - An admin page for managing users
 - Email notifications when a request is approved or declined
 - CSRF tokens on forms
-<<<<<<< HEAD
-=======
 - Profile pictures, with a secure image upload (file type and size checks)
->>>>>>> origin/new-version
