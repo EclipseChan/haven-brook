@@ -12,6 +12,7 @@
     --heading: "Playfair Display", Georgia, serif;
     --shadow: 0 12px 45px rgb(0 0 0 / .24);
 }
+
 * { box-sizing: border-box; }
 body {
     margin: 0;
@@ -20,6 +21,7 @@ body {
     color: var(--ink);
     font: 16px/1.55 Manrope, system-ui, sans-serif;
 }
+
 h1, h2, h3, .logo, .auth-title { font-family: var(--heading); line-height: 1.2; }
 h1 { margin: 0 0 10px; font-size: clamp(28px, 3vw, 40px); }
 h2 { margin: 0 0 8px; font-size: 24px; }
@@ -37,6 +39,7 @@ a:hover { text-decoration: underline; }
     margin: 0;
     background: var(--paper);
 }
+
 .app-shell { grid-template-columns: clamp(220px, 21vw, 290px) minmax(0, 1fr); }
 .sidebar {
     position: sticky;
@@ -51,6 +54,7 @@ a:hover { text-decoration: underline; }
     border-right: 1px solid var(--border);
     background: var(--surface);
 }
+
 .icon {
     display: inline-block;
     width: 1.1em;
@@ -60,6 +64,7 @@ a:hover { text-decoration: underline; }
     background: currentColor;
     mask: var(--icon) center / contain no-repeat;
 }
+
 .logo { display: flex; align-items: center; gap: 11px; margin: 0 4px 32px; font-size: clamp(21px, 2vw, 25px); }
 .logo-emblem, .category-arrow, .auth-emblem, .confirmation-icon {
     display: grid;
@@ -69,6 +74,7 @@ a:hover { text-decoration: underline; }
     background: var(--red);
     color: var(--surface);
 }
+
 .logo-emblem { width: 33px; height: 33px; font-size: 17px; }
 .logo-wordmark { min-width: 0; overflow-wrap: anywhere; }
 .site-nav { display: grid; gap: 6px; }
@@ -81,6 +87,7 @@ a:hover { text-decoration: underline; }
     border-radius: 999px;
     color: var(--muted);
 }
+
 .site-nav [aria-current], .site-nav a:hover { background: var(--red); color: white; text-decoration: none; }
 .sidebar-end { margin-top: auto; padding-top: 20px; }
 .container { min-width: 0; width: 100%; max-width: 1240px; margin-inline: auto; padding: clamp(20px, 4vw, 56px); }
@@ -93,6 +100,7 @@ a:hover { text-decoration: underline; }
     border-radius: 24px;
     background: var(--surface);
 }
+
 .category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 32px; }
 .category { position: relative; display: block; color: var(--ink); padding: 28px 60px 28px 28px; }
 .category > .icon { color: var(--red); font-size: 42px; margin-bottom: 16px; }
@@ -108,6 +116,7 @@ a:hover { text-decoration: underline; }
     background: var(--sand);
     color: var(--ink);
 }
+
 .pills a { flex: 1; text-align: center; border: 1px solid var(--border); }
 .pills [aria-current] { background: var(--red); color: white; }
 .search, .time-fields { display: flex; gap: 10px; margin-bottom: 14px; }
@@ -125,6 +134,7 @@ a:hover { text-decoration: underline; }
     background: linear-gradient(135deg, #d62828, #f57556);
     font-size: 28px;
 }
+
 .room-art.study { background: linear-gradient(135deg, #b98127, #d5a85b); }
 .room-preview { align-items: flex-start; margin-bottom: 22px; }
 .room-preview .room-art { width: min(34%, 260px); height: 170px; font-size: 52px; }
@@ -149,6 +159,7 @@ button, .btn {
     cursor: pointer;
     text-align: center;
 }
+
 button:hover, .btn:hover { background: var(--dark-red); text-decoration: none; }
 .secondary { background: var(--sand); color: var(--ink); }
 .secondary:hover { background: var(--border); }
@@ -162,6 +173,7 @@ input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textare
     color: var(--ink);
     font: inherit;
 }
+
 label { display: grid; gap: 4px; font-weight: 700; }
 .form-stack { display: grid; gap: 16px; }
 .form-stack .time-fields { margin: 0; }
@@ -188,6 +200,7 @@ label { display: grid; gap: 4px; font-weight: 700; }
     color: var(--paper);
     text-align: center;
 }
+
 .auth-emblem { width: 92px; height: 92px; margin-bottom: 20px; color: var(--red); background: var(--paper); font-size: 48px; }
 .auth-title { margin-bottom: 6px; font-size: clamp(34px, 4.5vw, 56px); }
 .auth-main { place-self: center; width: min(80%, 450px); padding-block: 32px; }
@@ -199,6 +212,7 @@ label { display: grid; gap: 4px; font-weight: 700; }
     color: var(--muted);
     text-align: center;
 }
+
 .auth-tabs [aria-current] { color: var(--ink); border-color: var(--red); font-weight: 700; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
@@ -226,6 +240,7 @@ td form button { margin: 2px 0; }
     .auth-main { width: min(88%, 420px); }
     .auth-brand { padding: 28px 15px; }
 }
+
 @media (max-width: 450px) {
     .category-grid, .stats { grid-template-columns: 1fr; gap: 7px; }
     .room-row { flex-wrap: wrap; }
@@ -235,4 +250,38 @@ td form button { margin: 2px 0; }
     .booking-row { flex-wrap: wrap; gap: 10px; }
     .booking-actions { display: flex; align-items: center; flex-wrap: wrap; }
     .chart li { font-size: 9px; }
+}
+
+.taken-slots { margin: 0 0 22px; }
+.taken-slots ul { list_style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; max-height: 230px; overflow-y: auto; }
+.taken-slots li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px; background: var(--sand); }
+
+td:has(input[name="delete_id"]) {
+    white-space: nowrap;
+}
+td form:has(input[name="delete_id"]) {
+    display: inline-block;
+    margin: 0 0 0 16px;
+    vertical-align: middle;
+}
+td form:has(input[name="delete_id"]) :is(button, input[type="submit"]) {
+    margin: 0;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+form:has(textarea[name="description"]) {
+    display: inline-block;
+    margin-top: 16px;
+}
+form:has(textarea[name="description"]) :is(button, input[type="submit"]) {
+    margin-top: 24px;
+}
+
+select[name="type"] {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 48px;
+    background-image: url("data:image/svg+xml, %3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b1a1a' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
 }
