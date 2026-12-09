@@ -193,3 +193,4 @@ PHP, MySQL (PDO with prepared statements), HTML, CSS (custom stylesheet with SVG
 - Backend (PHP and MySQL): Euan Joseph Vera Cruz
 - Frontend: Justine Philip Raguin
 - Quality Assurance: Monica Jane Robiso, Edrian Deblois
+- Database Administrator: JD Butanas
