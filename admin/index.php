@@ -61,7 +61,7 @@ include '../header.php';
         <div class="stat"><dt><?= e($label) ?></dt><dd><?= $value ?></dd></div>
     <?php endforeach; ?>
 </dl>
-<p class="muted admin-summary"><?= $roomCount ?> rooms · <?= $userCount ?> registered users · <?= $bookingsToday ?> approved today</p>
+<p class="muted admin-summary"><?= $roomCount ?> rooms · <?= $userCount ?> registered users · <?= $bookingsToday ?> approved for today</p>
 <section class="card">
     <h2>Approved Bookings in <?= e($year) ?></h2>
     <ul class="chart" aria-label="Approved bookings by month">
