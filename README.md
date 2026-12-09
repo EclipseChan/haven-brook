@@ -186,3 +186,10 @@ PHP, MySQL (PDO with prepared statements), HTML, CSS (custom stylesheet with SVG
 - Email notifications when a request is approved or declined
 - CSRF tokens on forms
 - Profile pictures, with a secure image upload (file type and size checks)
+
+## Credits
+
+- UI/UX design: Cellyn Sandoval, Bohdana Balansay; Figma concept: https://www.figma.com/design/8YezyAHZ2QFCIxSc1f9rVR/Untitled?node-id=0-1&t=zsENImjh8l2fTxgB-0
+- Backend (PHP and MySQL): Euan Joseph Vera Cruz
+- Frontend: Justine Philip Raguin
+- Quality Assurance: Monica Jane Robiso, Edrian Deblois
